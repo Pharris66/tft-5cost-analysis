@@ -1,0 +1,14 @@
+# API key - never commit this
+.env
+
+# Raw API downloads (large, and contain player IDs) and the rebuildable database
+data/raw/
+data/tft.db
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Mac
+.DS_Store
