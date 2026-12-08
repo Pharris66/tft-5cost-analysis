@@ -1,5 +1,6 @@
 -- question 2: does stacking more 5-costs on your board keep paying off?
 -- compares boards at the same level (8, 9, 10) by how many 5-cost units they ended with.
+-- set 18 is left out: its 5-cost units use a new format and couldn't be identified.
 -- one row per board. lower avg placement = better (4.5 is average).
 
 with boards as (
@@ -15,6 +16,7 @@ with boards as (
     left join units as u
         on u.player_id = p.player_id
     where p.level between 8 and 10
+      and m.set_number between 14 and 17
     group by p.player_id, m.set_number, p.level, p.placement
 ),
 

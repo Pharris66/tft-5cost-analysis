@@ -35,8 +35,9 @@ RARITY_TO_COST = {0: 1, 1: 2, 2: 3, 4: 4, 6: 5}
 
 
 def clean_unit_name(character_id):
-    """'TFT15_KaiSa' -> 'KaiSa'"""
-    return re.sub(r"^tft\d+_", "", character_id, flags=re.IGNORECASE)
+    """'TFT15_KaiSa' -> 'KaiSa', 'DA_18_Yorick' -> 'Yorick', 'DA_Karma18' -> 'Karma'"""
+    name = re.sub(r"^(tft\d+_|da_\d+_|da_)", "", character_id, flags=re.IGNORECASE)
+    return re.sub(r"18(?=_|$)", "", name)
 
 
 match_rows, player_rows, unit_rows = [], [], []
@@ -103,6 +104,13 @@ matches = pd.DataFrame(match_rows)
 players = pd.DataFrame(player_rows)
 units = pd.DataFrame(unit_rows)
 
+# Riot sometimes spells the same unit with different capitals ('KogMaw' and 'kogmaw').
+# Use the most common spelling for each unit so it counts as one.
+if not units.empty:
+    key = units["unit_name"].str.lower()
+    most_common = units.groupby(key)["unit_name"].agg(lambda s: s.value_counts().index[0])
+    units["unit_name"] = key.map(most_common)
+
 if matches.empty:
     raise SystemExit("No ranked Set 14-18 matches found. Run scripts/01_pull_data.py first.")
 
@@ -112,7 +120,7 @@ for col in ["level", "last_round", "gold_left", "damage_to_players"]:
 for col in ["rarity", "cost", "star_level"]:
     units[col] = units[col].astype("Int64")
 
-# Save CSVs (easy to open in Excel or Tableau)
+# Save CSVs
 matches.to_csv(CLEAN_DIR / "matches.csv", index=False)
 players.to_csv(CLEAN_DIR / "players.csv", index=False)
 units.to_csv(CLEAN_DIR / "units.csv", index=False)

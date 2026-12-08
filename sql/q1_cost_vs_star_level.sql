@@ -3,6 +3,7 @@
 --
 -- one row per unit on a final board. lower avg placement = better (4.5 is average).
 -- we group by player level so a level 9 player isn't compared to a level 7 player.
+-- set 18 is left out: its 5-cost units use a new format and couldn't be identified.
 
 with unit_rows as (
     select
@@ -18,6 +19,7 @@ with unit_rows as (
         on m.match_id = p.match_id
     where u.cost is not null
       and p.level between 7 and 10
+      and m.set_number between 14 and 17
 ),
 
 -- stack a copy of every row labeled 'All Sets' so tableau can show the combined view

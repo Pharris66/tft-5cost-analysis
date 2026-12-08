@@ -1,5 +1,5 @@
 """
-Step 3: Run every query in the sql/ folder and save the results for Tableau.
+Step 3: Run every query in the sql/ folder and save the results.
 
 Each sql/<name>.sql file becomes output/<name>.csv.
 
@@ -33,4 +33,4 @@ with sqlite3.connect(DB_PATH) as conn:
         print(f"\n=== {sql_file.name}  ->  output/{out_file.name}  ({len(result)} rows) ===")
         print(result.head(10).to_string(index=False))
 
-print("\nDone. Open the CSVs in output/ with Tableau Public (see docs/TABLEAU_GUIDE.md).")
+print("\nDone. Results are in output/.")

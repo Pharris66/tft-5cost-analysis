@@ -4,7 +4,8 @@
 --   vs_same_level     = how much better/worse than a typical board at the SAME level
 --                       (negative = better). this matters because level 10 players hold
 --                       more 5-costs, so without it every 5-cost looks great.
--- only boards that reached level 8+. units change every set, so compare within a set.
+-- boards that finished at level 8+. set 18 is left out (its 5-costs couldn't be identified).
+-- units change every set, so compare within a set.
 
 with late_boards as (
     select
@@ -16,6 +17,7 @@ with late_boards as (
     join matches as m
         on m.match_id = p.match_id
     where p.level >= 8
+      and m.set_number between 14 and 17
 ),
 
 -- typical placement for each level in each set
