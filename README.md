@@ -26,7 +26,7 @@ I also pulled Set 18 but left it out. Riot changed how that set's units are stor
 
 ## Method
 
-The obvious approach, comparing boards with 5-costs to boards without, gives a misleading answer. You only end a game holding 5-costs if you survived long enough to reach a high level, and those players were already winning. So every comparison here is between boards that finished at the same level.
+The obvious approach, comparing boards with 5-costs to boards without, gives a misleading answer. Players who reach level 9 or 10 finish higher on average, and they're also the ones who can afford 5-costs, so 5-costs would get credit for the level. It doesn't go that way every game. Some players rush level 9, roll for 5-costs, miss and go out early, and reroll players stay at level 7 on purpose. Comparing only boards that finished at the same level accounts for both.
 
 For Question 3, I only call a unit overrated or underrated when its gap is bigger than random variation would explain for its sample size (about 2 × 2.29 / √n places, where 2.29 is the standard deviation of placement in an 8-player game).
 
@@ -61,15 +61,17 @@ Lower average placement is better. 1st place is 1, and the average is 4.5.
 
 ## What I'd take from this
 
-**As a player:** don't bench a 2-star unit for a 1-star 5-cost, fix your board before chasing 5-costs at level 8, and save the full 5-cost board for level 10.
+**As a player:** 2-star 4-costs matter more than 1-star 5-costs. They finished ahead in every set, so I wouldn't drop one for a fresh 5-cost. Swapping out a 2-star 1- to 3-cost is a closer call. Those boards also finished ahead on average, but that average covers every 5-cost, and a strong one can still be the right swap. Beyond that: fix your board before chasing 5-costs at level 8, and save the full 5-cost board for level 10.
 
-**If I were balancing the game:** 1-star 5-costs need a higher floor, since the first copy of the most expensive unit plays like a 1-cost. The gap between the best and worst 5-cost in a set is also wide. In Set 17, Jhin and Graves finished about a full place apart.
+**If I were balancing the game:** I wouldn't buff 1-star 5-costs. The first copy plays like a 1-cost, but that's part of what keeps reroll comps alive. If 5-costs were strong at 1 star, reroll boards would get run over. The problem I'd fix is the gap between 5-costs in the same set. In Set 17, Jhin and Graves finished about a full place apart.
 
 ## Limits
 
 - This shows what finished boards looked like. It doesn't prove what would have happened with a different choice.
 - The API only shows each player's final board, not what they held mid-game.
 - North America only, and older sets were sampled through players who are highly ranked today.
+- 5-cost-heavy boards may take more skill to play well. Master and above is still a wide range, and players in the older sets may have been ranked lower at the time. Weaker play could drag these units' numbers down even if they're strong in the right hands.
+- Newer sets added units you have to unlock before they appear in the shop. That changes who ends up holding certain 5-costs, which can move a unit's placement for reasons other than its strength.
 
 ## What's in this repo
 
